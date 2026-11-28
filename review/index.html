@@ -10,61 +10,91 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#12355B; --teal:#2A7F86; --red:#B81C1C;
-    --ink:#222; --muted:#5a6470; --line:#d5dbe2; --soft:#eef3f6; --bg:#fff; --card:#fff;
+    --navy:#1B365D; --navy-ink:#1B365D; --gold:#C9A060; --gold-ink:#8A6628; --teal:#23707C; --red:#A61B1B;
+    --ink:#1f2933; --muted:#55606c; --line:#d8dee6; --soft:#f3f5f8; --bg:#fff; --card:#fff;
     --font:"EB Garamond", Garamond, Georgia, serif;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --navy:#9cc3ea; --teal:#6cc3ca; --red:#ff8a8a;
+      --navy-ink:#b9d0ea; --gold-ink:#d9b97f; --teal:#6cc3ca; --red:#ff8a8a;
       --ink:#e8ecf0; --muted:#a9b3bd; --line:#334150; --soft:#1b2733; --bg:#111a22; --card:#16212b;
     }
   }
   :root[data-theme="dark"]{
-    --navy:#9cc3ea; --teal:#6cc3ca; --red:#ff8a8a;
+    --navy-ink:#b9d0ea; --gold-ink:#d9b97f; --teal:#6cc3ca; --red:#ff8a8a;
     --ink:#e8ecf0; --muted:#a9b3bd; --line:#334150; --soft:#1b2733; --bg:#111a22; --card:#16212b;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.5}
   a{color:var(--teal)}
   .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-  header{border-bottom:3px solid var(--navy);padding:28px 0 22px}
-  .kicker{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:14px;font-weight:600}
-  h1{color:var(--navy);font-size:clamp(30px,5vw,42px);line-height:1.15;margin:6px 0 10px}
-  .lede{font-size:20px;max-width:760px;margin:0}
-  .due{display:inline-block;margin-top:14px;color:var(--red);font-weight:700;font-size:18px}
-  .jump{margin-left:14px;font-size:17px;white-space:nowrap}
-  h2{color:var(--navy);font-size:26px;margin:36px 0 6px}
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;border-top:6px solid var(--gold)}
+  .hero .wrap{position:relative;padding-top:26px;padding-bottom:40px}
+  .hero svg.spiral{position:absolute;right:-120px;top:-40px;width:520px;height:744px;opacity:.18;pointer-events:none}
+  .brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand img{height:26px;width:auto;display:block}
+  .brand span{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#EEF2F7}
+  .kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:14px;font-weight:600;margin-top:44px}
+  .kicker::before{content:"";display:block;width:48px;height:2px;background:var(--gold);margin-bottom:14px}
+  .hero h1{color:#fff;font-size:clamp(32px,5.4vw,50px);line-height:1.08;font-weight:500;margin:10px 0 14px;max-width:760px}
+  .lede{font-size:20px;line-height:1.45;max-width:720px;margin:0;color:#F2F5F9}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 0;padding:16px 0 0;border-top:1px solid #6C84A3;list-style:none;max-width:760px}
+  .facts li{font-size:16px;color:#EEF2F7}
+  .facts b{color:var(--gold);font-weight:600;font-size:19px;margin-right:6px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+  .pill{border:1.5px solid var(--gold);color:var(--gold);padding:6px 12px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#1B365D}
+  .btn.light{background:transparent;border-color:#EEF2F7;color:#fff}
+  h2{color:var(--navy-ink);font-size:28px;font-weight:600;margin:40px 0 6px}
+  .eyebrow{color:var(--gold-ink);letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:600;margin:40px 0 0}
+  .eyebrow+h2{margin-top:4px}
   .sub{color:var(--muted);margin:0 0 14px}
-
-  .letter{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:22px 26px;margin:28px 0 6px;max-width:820px}
+  .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:16px 0 0}
+  .about div{border-top:2px solid var(--gold);padding-top:12px}
+  .about h3{margin:0 0 6px;font-size:20px;color:var(--navy-ink)}
+  .about p{margin:0;font-size:17px}
+  details.letter>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  details.letter>summary::-webkit-details-marker{display:none}
+  details.letter>summary h2{margin:0;font-size:24px}
+  details.letter>summary .tog{font-size:16px;color:var(--teal);white-space:nowrap;font-weight:600}
+  details.letter[open]>summary .tog .o{display:none}
+  details.letter:not([open])>summary .tog .c{display:none}
+  details.letter>summary p{margin:4px 0 0;color:var(--muted);font-size:17px}
+  details.letter .body{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .tk-label{color:var(--gold-ink);letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:600;margin:44px 0 0;display:flex;align-items:center;gap:12px}
+  .tk-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .group h2{margin-top:4px}
+  .thumb{width:64px;flex-shrink:0;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);display:block}
+  .thumb.nav{height:85px;background:var(--navy);display:grid;place-items:center;color:var(--gold)}
+  .doc-main{display:flex;gap:16px;align-items:flex-start;min-width:0}
+  .letter{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:22px 26px;margin:36px 0 6px;max-width:820px;border-top:2px solid var(--gold)}
   .letter h2{margin:0 0 12px}
   .letter p{margin:0 0 12px}
   .letter ul{margin:0 0 12px;padding-left:22px}
   .letter li{margin:3px 0}
   .sig{margin-top:18px}
-  .sig b{color:var(--navy);font-size:19px}
+  .sig b{color:var(--navy-ink);font-size:19px}
   .sig span{display:block;color:var(--muted);font-size:16px;line-height:1.35}
 
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
   .steps li{background:var(--soft);border-radius:8px;padding:14px 16px;counter-increment:s}
-  .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--bg);font-weight:700;margin-right:8px}
-  .steps b{color:var(--navy)}
+  .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-right:8px}
+  .steps b{color:var(--navy-ink)}
   .group{margin-top:10px}
   .doc{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:14px 16px;margin:10px 0}
-  .doc h3{margin:0;font-size:20px;color:var(--navy)}
+  .doc h3{margin:0;font-size:20px;color:var(--navy-ink)}
   .doc p{margin:4px 0 0;color:var(--muted);font-size:17px}
   .actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
   .btn{font-family:var(--font);font-size:16px;font-weight:600;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;border:1.5px solid var(--navy);white-space:nowrap}
-  .btn.primary{background:var(--navy);color:var(--bg)}
-  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.ghost{background:transparent;color:var(--navy-ink);border-color:var(--navy-ink)}
   .btn.big{font-size:19px;padding:12px 22px}
-  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  .cta{background:var(--soft);border-left:5px solid var(--teal);border-radius:8px;padding:16px 20px;margin:18px 0 6px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .cta{background:var(--soft);border-top:2px solid var(--gold);border-radius:8px;padding:16px 20px;margin:18px 0 6px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .cta p{margin:0;max-width:600px}
   .cta .actions{justify-content:flex-start;flex-shrink:1;min-width:0}
   footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--muted);font-size:15px}
-  @media (max-width:640px){.doc{flex-direction:column}.actions{justify-content:flex-start}.letter{padding:18px 16px}.jump{display:block;margin:6px 0 0}}
+  @media (max-width:640px){.thumb{width:48px}.thumb.nav{height:64px}.doc{flex-direction:column}.actions{justify-content:flex-start}.letter{padding:18px 16px}.jump{display:block;margin:6px 0 0}}
 
   dialog{border:none;border-radius:10px;padding:0;width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--card);color:var(--ink)}
   dialog::backdrop{background:rgba(10,20,30,.55)}
@@ -74,13 +104,13 @@
   form{padding:16px 20px 20px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:560px){.row{grid-template-columns:1fr}}
-  label{display:block;font-weight:600;font-size:16px;margin:10px 0 4px;color:var(--navy)}
+  label{display:block;font-weight:600;font-size:16px;margin:10px 0 4px;color:var(--navy-ink)}
   label .opt{font-weight:400;color:var(--muted)}
   input[type=text],input[type=email],select,textarea{width:100%;font-family:var(--font);font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
   input[type=file]{font-family:var(--font);font-size:16px;width:100%}
   textarea{min-height:90px;resize:vertical}
   fieldset{border:1px solid var(--line);border-radius:6px;margin:12px 0 0;padding:8px 12px}
-  legend{font-weight:600;color:var(--navy);font-size:16px;padding:0 4px}
+  legend{font-weight:600;color:var(--navy-ink);font-size:16px;padding:0 4px}
   .choice{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--ink);margin:6px 0}
   .choice input{margin-top:5px}
   .hint{font-size:14px;color:var(--muted);margin:3px 0 0}
@@ -92,18 +122,34 @@
 </style>
 </head>
 <body>
-<header>
+<header class="hero">
+  <svg class="spiral" aria-hidden="true" viewBox="-90 -130 300 430" fill="none" stroke="#C9A060" stroke-width="1.1" stroke-linecap="round"><path d="M4,0 L4,1 L4,2 L4,3 L4,4 L3,5 L2,5 L2,6 L1,6 L0,6 L-1,7 L-2,7 L-3,7 L-4,7 L-5,6 L-6,6 L-7,5 L-8,5 L-8,4 L-9,3 L-9,2 L-10,1 L-10,0 L-11,-1 L-11,-2 L-11,-3 L-11,-4 L-11,-5 L-11,-7 L-10,-8 L-10,-9 L-9,-10 L-8,-11 L-7,-13 L-6,-14 L-5,-15 L-3,-16 L-2,-16 L0,-17 L2,-17 L3,-18 L5,-18 L7,-18 L9,-17 L11,-17 L13,-16 L15,-15 L17,-14 L19,-13 L21,-11 L23,-9 L24,-7 L25,-5 L27,-2 L28,0 L28,3 L29,6 L29,9 L28,13 L28,16 L27,19 L26,22 L24,26 L22,29 L20,32 L17,35 L14,37 L10,40 L6,42 L2,44 L-2,45 L-7,46 L-12,46 L-17,46 L-22,46 L-27,45 L-33,43 L-38,41 L-43,38 L-48,35 L-53,31 L-57,26 L-62,21 L-65,15 L-69,9 L-71,2 L-73,-6 L-75,-13 L-75,-21 L-75,-30 L-74,-38 L-72,-47 L-69,-55 L-65,-64 L-60,-72 L-54,-80 L-47,-88 L-40,-95 L-31,-101 L-21,-107 L-11,-112 L1,-116 L12,-119 L25,-121 L38,-122 L52,-121 L65,-119 L79,-115 L93,-110 L107,-103 L120,-95 L133,-85 L145,-73 L157,-60 L167,-46 L176,-30 L184,-12 L190,6 L194,26 L196,47 L197,68 L195,90 L190,113 L184,135 L175,158 L163,180 L149,201 L132,222 L113,241 L91,259 L66,275 L40,289"/><path d="M4,2 Q14,11 28,14 M3,4 Q9,19 22,28 M1,6 Q0,24 9,40 M-2,7 Q-12,25 -11,46 M-5,6 Q-24,19 -34,42 M-8,4 Q-35,8 -57,27 M-10,0 Q-40,-9 -72,-1 M-11,-5 Q-37,-30 -74,-37 M-9,-11 Q-23,-49 -58,-75 M-3,-16 Q0,-62 -23,-106 M4,-18 Q32,-64 29,-121 M13,-16 Q65,-51 91,-111 M22,-10 Q92,-20 149,-69 M28,0 Q105,25 189,3 M28,14 Q96,79 194,98 M22,29 Q60,129 151,197 M8,41 Q-3,164 58,280"/></svg>
   <div class="wrap">
-    <div class="kicker">Nautilus Health Institute · 2027 Expert Review</div>
-    <h1>Help us get the 2027 editions right</h1>
-    <p class="lede">Nautilus is convening a panel of experts to review the 2027 editions of its fiduciary guides. These drafts put CAA 2026 and the Department of Labor's PBM Fee Disclosure Rule into plain steps for plan fiduciaries and the advisors who serve them. Pick the documents in your field and tell us what to change.</p>
-    <div class="due">Comments due December 31, 2026</div><a class="jump" href="#documents">Go to the documents</a>
+    <div class="brand"><img src="nautilus-logo-white.png" alt="Nautilus Health Institute"><span>2027 Edition</span></div>
+    <div class="kicker">2027 Expert Review</div>
+    <h1>Help shape the third edition of the Nautilus fiduciary toolkits</h1>
+    <p class="lede">These documents guide employers and the fiduciaries who protect the employees and families on their health plans. That work is bigger than any one of us.</p>
+    <p class="lede" style="margin-top:12px">As with each edition, a group of experts has brought the toolkits up to date, this time for CAA 2026 and the Department of Labor’s PBM Fee Disclosure Rule. For 2027, we’re widening the circle to the experts who do this work every day. Comment, add your perspective, or help us cover these topics with your professional experience.</p>
+    <ul class="facts">
+      <li><b>3rd</b>edition</li>
+      <li><b>15</b>documents in three toolkits</li>
+      <li><b>Expert</b>review, every edition</li>
+      <li><b>Free</b>from a 501(c)(3) nonprofit</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn gold big" href="#documents">Review the documents</a>
+      <span class="pill">Comments due December 31, 2026</span>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="letter" aria-labelledby="inv-title">
-    <h2 id="inv-title">An invitation to the 2027 Expert Review Panel</h2>
+  <details class="letter" id="invitation">
+    <summary>
+      <div><h2>An invitation from Steve Ditto</h2><p>Why your experience matters, and the ways you can contribute.</p></div>
+      <span class="tog"><span class="o">Read the invitation</span><span class="c">Close</span></span>
+    </summary>
+    <div class="body">
     <p>Dear colleague,</p>
     <p>You're here because you know something that can move this industry forward. You may have negotiated a PBM contract line by line, defended a committee's decision under ERISA, priced a specialty drug RFP, or sat across from a broker and asked how they get paid. Experience like yours turns sound guidance into guidance people can act on.</p>
     <p>CAA 2026 and the Department of Labor's PBM Fee Disclosure Rule change what plan sponsors must ask for, review, and act on. Disclosure shows you the money. Acting on it is the fiduciary duty. These fifteen documents turn the new rules into plain steps for the people who carry that duty: executives, fiduciary committees, HR and finance leaders, and the advisors who serve them.</p>
@@ -125,7 +171,18 @@
       <span>Program Director, PBM Fiduciary Standards Initiative</span>
       <span>Nautilus Health Institute</span>
     </div>
-  </section>
+    </div>
+  </details>
+
+  <p class="eyebrow">About this review</p>
+  <h2>Built on previous editions, updated for the latest laws and rules</h2>
+  <div class="about">
+    <div><h3>The editions</h3><p>The Health Plan Fiduciary Handbook was first published in 2025 and revised in 2026, each time with expert review. The 2027 edition adds CAA 2026 and the DOL rule, along with the procurement and advisor toolkits built around it.</p></div>
+    <div><h3>The panel</h3><p>ERISA attorneys, benefits advisors, plan sponsors, fiduciary committee members, pharmacy pricing experts, actuaries, and coalition leaders. With their permission, panel members are credited by name in the published edition.</p></div>
+    <div><h3>The timeline</h3><p>Comments are due December 31, 2026. Every comment is read, and the final editions publish free in January 2027 at nautilushealth.org/pbm.</p></div>
+  </div>
+
+
 
   <h2>How it works</h2>
   <ol class="steps">
@@ -253,13 +310,16 @@ sel.innerHTML = '<option value="">Choose a document</option>';
 GROUPS.forEach(g => {
   const sec = document.createElement("section");
   sec.className = "group";
-  sec.innerHTML = `<h2>${g.name}</h2><p class="sub">${g.note}</p>`;
+  sec.innerHTML = `<p class="tk-label">Toolkit</p><h2>${g.name}</h2><p class="sub">${g.note}</p>`;
   const og = document.createElement("optgroup");
   og.label = g.name;
   g.docs.forEach(d => {
     const el = document.createElement("div");
     el.className = "doc";
-    el.innerHTML = `<div><h3>${d.title}</h3><p>${d.desc}</p></div>
+    const thumb = d.launch
+      ? `<div class="thumb nav" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>`
+      : `<img class="thumb" src="covers/thumbs/${d.code.toLowerCase()}.jpg" alt="" loading="lazy" width="64" height="85">`;
+    el.innerHTML = `<div class="doc-main">${thumb}<div><h3>${d.title}</h3><p>${d.desc}</p></div></div>
       <div class="actions">
         ${d.launch
           ? `<a class="btn primary" href="${d.launch}" target="_blank" rel="noopener">Launch</a>`
@@ -276,6 +336,8 @@ GROUPS.forEach(g => {
 });
 { const o = document.createElement("option"); o.value = GENERAL.code; o.textContent = GENERAL.title; sel.appendChild(o); }
 const ALL = GROUPS.flatMap(g => g.docs).concat([GENERAL]);
+
+if (location.hash === "#invitation") document.getElementById("invitation").open = true;
 
 /* ---- Dialog ---- */
 const dlg = document.getElementById("dlg");
